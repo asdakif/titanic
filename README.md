@@ -1,19 +1,19 @@
 # Titanic - Machine Learning
 
-Kaggle Titanic yarışması için hazırlanmış makine öğrenmesi projesi. Üç farklı model karşılaştırılarak en iyi performans gösteren model seçilir ve tahminler `titanic_submission.csv` dosyasına yazılır.
+A machine learning project for the Kaggle Titanic competition. Three models are compared and the best-performing one is selected. Predictions are written to `titanic_submission.csv`.
 
-## GitHub'a Yükleme
+## Pushing to GitHub
 
-1. [GitHub](https://github.com/new) üzerinde yeni bir repo oluştur (ör: `titanic`)
-2. Repo URL'ini ekleyip push et:
+1. Create a new repo on [GitHub](https://github.com/new) (e.g. `titanic`)
+2. Add the remote and push:
 
 ```bash
-git remote add origin https://github.com/KULLANICI_ADIN/titanic.git
+git remote add origin https://github.com/asdakif/titanic.git
 git branch -M main
 git push -u origin main
 ```
 
-## Proje Yapısı
+## Project Structure
 
 ```
 titanic/
@@ -27,12 +27,12 @@ titanic/
 └── README.md
 ```
 
-> **Not:** Veri setlerini [Kaggle Titanic](https://www.kaggle.com/c/titanic/data) sayfasından indirip `datasets/` klasörüne koyun.
+> **Note:** Download the datasets from [Kaggle Titanic](https://www.kaggle.com/c/titanic/data) and place them in the `datasets/` folder.
 
-## Kurulum
+## Installation
 
 ```bash
-git clone https://github.com/username/titanic.git
+git clone https://github.com/asdakif/titanic.git
 cd titanic
 
 python -m venv venv
@@ -40,15 +40,15 @@ source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## Çalıştırma
+## Running
 
 ```bash
 python titanic.py
 ```
 
-## Çıktı Örneği
+## Sample Output
 
-Script çalıştırıldığında üç model eğitilir ve validation seti üzerinde değerlendirilir:
+When the script runs, three models are trained and evaluated on the validation set:
 
 | Model               | Accuracy |
 |---------------------|----------|
@@ -56,9 +56,9 @@ Script çalıştırıldığında üç model eğitilir ve validation seti üzerin
 | Random Forest       | 0.8101   |
 | Gradient Boosting   | 0.8268   |
 
-**En iyi model:** Logistic Regression (84.36% accuracy)
+**Best model:** Logistic Regression (84.36% accuracy)
 
-### Logistic Regression Detayları
+### Logistic Regression Details
 
 ```
               precision    recall  f1-score   support
@@ -74,18 +74,18 @@ weighted avg       0.84      0.84      0.84       179
  [17 52]]
 ```
 
-Çalışma sonunda `titanic_submission.csv` dosyası oluşturulur.
+`titanic_submission.csv` is created when the script finishes.
 
-## Özellik Mühendisliği
+## Feature Engineering
 
 - **FamilySize:** SibSp + Parch + 1
-- **IsAlone:** Yolcunun yalnız olup olmadığı
-- **Title:** İsimden çıkarılan unvan (Mr, Mrs, Miss, Rare vb.)
+- **IsAlone:** Whether the passenger was traveling alone
+- **Title:** Title extracted from name (Mr, Mrs, Miss, Rare, etc.)
 
-## Modeller
+## Models
 
 - Logistic Regression
-- Random Forest (100 ağaç)
+- Random Forest (100 trees)
 - Gradient Boosting
 
-En yüksek accuracy veren model otomatik seçilir ve test seti tahminleri bu model ile üretilir.
+The model with the highest accuracy is automatically selected to generate test set predictions.
